@@ -138,6 +138,12 @@ html[lang="en"] .sen{display:none}
 .gal2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
 .gal2 figure{margin:0}.gal2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 8px 20px rgba(62,36,21,.15)}
 .gal2 figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:6px;font-weight:600}
+.dlv{background:#fff;color:var(--brown);border-radius:var(--r);padding:20px;margin-top:26px;box-shadow:0 0 0 3px #f5c451,0 16px 30px rgba(0,0,0,.35)}
+.dlv h3{color:var(--maroon);margin:0 0 4px} .dlv .sm2{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.dlv .g{display:grid;gap:10px;grid-template-columns:1fr 1fr} .dlv .full{grid-column:1/-1}
+@media(max-width:600px){.dlv .g{grid-template-columns:1fr}}
+.dlv input,.dlv textarea{font:inherit;width:100%;padding:11px;border:2px solid #e3d3b5;border-radius:12px;background:#fff;color:var(--brown)}
+.dlv .locst{font-size:.9rem;font-weight:600;margin:8px 0 0;color:var(--green);word-break:break-word}
 </style>
 </head>
 <body>
@@ -289,6 +295,19 @@ html[lang="en"] .sen{display:none}
 <div><b>PAN India</b><span class="bi" data-en="Delivery across India">पूरे भारत में डिलीवरी</span></div>
 <div><b class="bi" data-en="One Order">एक ही ऑर्डर</b><span class="bi" data-en="Many flavours, one WhatsApp message">कई फ्लेवर, एक WhatsApp message</span></div>
 </div>
+<div class="dlv" id="dlv">
+<h3 class="bi" data-en="Delivery Details (optional, but helps us quote delivery faster)">डिलीवरी की जानकारी (वैकल्पिक, पर इससे डिलीवरी चार्ज जल्दी बता पाएँगे)</h3>
+<p class="sm2 bi" data-en="This will be sent along with your order on WhatsApp.">यह जानकारी आपके ऑर्डर के साथ WhatsApp पर चली जाएगी।</p>
+<div class="g">
+<input id="dn" placeholder="आपका नाम" maxlength="60" autocomplete="name">
+<input id="dp" placeholder="मोबाइल नंबर" maxlength="15" inputmode="tel" autocomplete="tel">
+<textarea id="da" class="full" rows="3" placeholder="पूरा पता (मकान नंबर, गली, इलाका, शहर, राज्य)" maxlength="300" autocomplete="street-address"></textarea>
+<input id="dpin" placeholder="पिनकोड" maxlength="6" inputmode="numeric" autocomplete="postal-code">
+<input id="dl" placeholder="लैंडमार्क (वैकल्पिक)" maxlength="80">
+</div>
+<div class="row"><button class="btn ghost" id="locbtn" type="button">📍 मेरी करंट लोकेशन जोड़ें</button></div>
+<p class="locst" id="locst" aria-live="polite"></p>
+</div>
 <div class="cart" id="cart"></div>
 <div class="cards" id="cards"></div>
 <p class="note">ऑर्डर तभी पक्का माना जाएगा जब सेलर WhatsApp पर पुष्टि कर दे। डिलीवरी शुल्क और अंतिम रकम सेलर बताएगा।</p>
@@ -349,7 +368,7 @@ html[lang="en"] .sen{display:none}
 <div class="sbar" id="sbar"><span id="scount"></span><a class="btn wa" id="sbtn" target="_blank" rel="noopener">चुने हुए सभी फ्लेवर WhatsApp पर ऑर्डर करें</a></div>
 <script>
 let LANG='hi';
-const EN={"हमारा सफ़र": "Our Journey","पूरा सफ़र देखें": "Our Journey","गुजिया-नमकपारे": "Gujia & Namakpare","½ किलो": "½ kg", "खोया गुजिया": "Khoya Gujia", "सूजी गुजिया": "Suji Gujia", "नमकपारे": "Namakpare", "खोया भरावन • त्योहार का स्वाद": "Khoya filling • Festival taste", "मीठी और हल्की • सूजी की गुजिया": "Sweet & light • Suji Gujia", "कुरकुरे नमकपारे • चाय का साथी": "Crispy Namakpare • Perfect with tea", "½ किलो ₹599 से शुरू": "Starting ₹599 for ½ kg", "½ किलो ₹349 से शुरू": "Starting ₹349 for ½ kg","कार्ट में डालें": "Add to Cart", "कार्ट में है ✓": "In Cart ✓", "आपका कार्ट": "Your Cart", "नीचे दिए गए फ्लेवर पर 'कार्ट में डालें' दबाएँ। एक से ज़्यादा फ्लेवर डाल सकते हैं, फिर एक ही बटन से सब एक साथ ऑर्डर होंगे।": "Press 'Add to Cart' on the flavours you want. You can add more than one, then order them all with one button.", "भुगतान के तरीके": "Payment Options", "PhonePe UPI": "PhonePe UPI","हल्का • कुरकुरा • लाजवाब स्वाद": "Light • Crispy • Delicious", "पारंपरिक स्वाद • घर जैसा": "Traditional Taste • Homestyle", "शुद्ध घी से बना • समृद्ध स्वाद": "Made with Pure Ghee • Rich Taste","होम": "Home", "हमारी कहानी": "Our Story", "हमारी रेंज": "Our Range", "कीमत सूची": "Price List", "संपर्क": "Contact", "अभी ऑर्डर": "Order Now", "English": "English", "बिहार की मिट्टी का स्वाद, अब आपके घर तक!": "Taste of Bihar, now at your home!", "पारंपरिक बिहारी स्वाद और घर जैसी मिठास के साथ Babita's Thekua का आनंद लें।": "Enjoy Babita's Thekua with traditional Bihari taste and homely sweetness.", "WhatsApp पर ऑर्डर करें": "Order on WhatsApp", "हमारी रेंज देखें": "View Our Range", "बिहार की मिट्टी का स्वाद, अब आपके घर तक": "Taste of Bihar, now at your home", "250 ग्राम ₹129 से शुरू": "Starting ₹129 for 250 g", "250 ग्राम ₹299 से शुरू": "Starting ₹299 for 250 g", "कीमत देखें": "View Prices", "आटा और गुड़ वाला ठेकुआ": "Aata & Gud Thekua", "शुद्ध घी वाला प्रीमियम ठेकुआ": "Pure Ghee Premium Thekua", "डिलीवरी शुल्क और समय सेलर WhatsApp पर बताएगा": "Delivery charges & time will be shared by the seller on WhatsApp", "ठेकुआ सिर्फ एक मिठाई नहीं, बिहार की परंपरा और अपनों के साथ जुड़ी यादों का स्वाद है।": "Thekua is not just a sweet, it is the taste of Bihar's tradition and memories with loved ones.", "Babita's Thekua बिहार की इसी पारंपरिक मिठाई को उसी अपनेपन के साथ आप तक पहुँचाने की एक छोटी सी कोशिश है।": "Babita's Thekua is our small effort to bring this traditional Bihari sweet to you with the same warmth.", "हमें क्यों चुनें": "Why Choose Us", "बिहार के पारंपरिक स्वाद की पहचान।": "The identity of traditional Bihari taste.", "घर पर बने जैसा अपनापन।": "The warmth of homemade food.", "बिहार की विरासत का एक टुकड़ा।": "A piece of Bihar's heritage.", "हर पैक पूरे ध्यान और प्यार से तैयार।": "Every pack made with care and love.", "हमारी ठेकुआ रेंज": "Our Thekua Range", "सूजी-मैदा, आटा-गुड़ और शुद्ध घी वाला प्रीमियम ठेकुआ, तीनों एक ही जगह।": "Suji-Maida, Aata-Gud and Pure Ghee Premium Thekua, all in one place.", "हमारा ठेकुआ": "Our Thekua", "Our Thekua & Packaging Gallery | ठेकुआ और पैकिंग की झलक": "Our Thekua & Packaging Gallery", "आटा वाला ठेकुआ": "Aata Thekua", "कुरकुरी बनावट": "Crispy Texture", "सुंदर, बनावटदार दिखावट और कुरकुरा अहसास।": "A beautiful, textured look and a crispy feel.", "चाय या नाश्ते के साथ": "With Tea or as a Snack", "चाय के साथ या हल्के नाश्ते के रूप में।": "Enjoy with tea or as a light snack.", "पारंपरिक उपहार": "Traditional Gift", "त्योहार और खास मौकों पर अपनों को देने के लिए।": "For festivals and special occasions.", "ठेकुआ चुनें, पैक और मात्रा चुनें, फिर WhatsApp पर संदेश भेजें।": "Choose your thekua, pack size and quantity, then send the order on WhatsApp.", "ऑर्डर तभी पक्का माना जाएगा जब सेलर WhatsApp पर पुष्टि कर दे। डिलीवरी शुल्क और अंतिम रकम सेलर बताएगा।": "The order is confirmed only when the seller confirms on WhatsApp. The seller will share the delivery charge and final amount.", "प्रति पैक": "per pack", "पैक": "pack", "उप-योग:": "Subtotal:", "इस फ्लेवर को चुनें": "Select this flavour", "सिर्फ़ इसका ऑर्डर": "Order this only", "250 ग्राम": "250 g", "500 ग्राम": "500 g", "1 किलो": "1 kg", "फ्लेवर": "flavours", "चुने": "selected", "कुल": "Total", "कुल (उत्पाद):": "Total (products):", "आपका ऑर्डर": "Your Order", "चुने हुए सभी फ्लेवर WhatsApp पर ऑर्डर करें": "Order all selected flavours on WhatsApp", "नीचे दिए गए फ्लेवर पर tick करें। एक से ज़्यादा फ्लेवर चुन सकते हैं, फिर एक ही बटन से सब एक साथ ऑर्डर होंगे।": "Tick the flavours you want. You can choose more than one, then order them all with one button.", "भुगतान": "Payment", "WhatsApp पर ऑर्डर कन्फ़र्म होने के बाद, नीचे दिए QR कोड को स्कैन करके भुगतान करें।": "After confirming the order on WhatsApp, scan the QR code below to pay.", "भुगतान के लिए यहाँ स्कैन करें": "Scan here for payment", "भुगतान का स्क्रीनशॉट भेजें": "Send payment screenshot", "WhatsApp पर स्क्रीनशॉट भेजें": "Send screenshot on WhatsApp", "स्क्रीनशॉट सीधे दुकान के WhatsApp पर जाएगा। वेबसाइट पर कोई फ़ाइल सेव नहीं होती।": "The screenshot goes directly to the shop's WhatsApp. No file is saved on this website.", "कैसे ऑर्डर करें": "How to Order", "ठेकुआ चुनें और पैक साइज़ चुनें।": "Choose a thekua and a pack size.", "मात्रा चुनें और WhatsApp ऑर्डर बटन दबाएँ।": "Choose the quantity and tap the WhatsApp order button.", "सेलर से डिलीवरी उपलब्धता, भुगतान और अंतिम रकम की पुष्टि करें।": "Confirm delivery availability, payment and final amount with the seller.", "ऑर्डर, उपलब्धता या डिलीवरी के बारे में पूछने के लिए WhatsApp करें।": "WhatsApp us for orders, availability or delivery questions.", "WhatsApp पर संदेश भेजें": "Send a WhatsApp message", "Facebook पर जुड़ें": "Connect on Facebook", "ग्राहकों की राय": "Customer Reviews", "आपकी राय हमें बेहतर सेवा देने में मदद करती है।": "Your feedback helps us serve you better.", "WhatsApp पर राय भेजें": "Send review on WhatsApp", "आपकी राय WhatsApp से सीधे दुकान तक पहुँचेगी।": "Your review will reach the shop directly on WhatsApp.", "बिहार की परंपरा, हर निवाले में": "Bihar's tradition, in every bite", "सर्वाधिकार सुरक्षित।": "All rights reserved."};
+const EN={"डिलीवरी की जानकारी (वैकल्पिक, पर इससे डिलीवरी चार्ज जल्दी बता पाएँगे)":"Delivery Details (optional, but helps us quote delivery faster)","यह जानकारी आपके ऑर्डर के साथ WhatsApp पर चली जाएगी।":"This will be sent along with your order on WhatsApp.","हमारा सफ़र": "Our Journey","पूरा सफ़र देखें": "Our Journey","गुजिया-नमकपारे": "Gujia & Namakpare","½ किलो": "½ kg", "खोया गुजिया": "Khoya Gujia", "सूजी गुजिया": "Suji Gujia", "नमकपारे": "Namakpare", "खोया भरावन • त्योहार का स्वाद": "Khoya filling • Festival taste", "मीठी और हल्की • सूजी की गुजिया": "Sweet & light • Suji Gujia", "कुरकुरे नमकपारे • चाय का साथी": "Crispy Namakpare • Perfect with tea", "½ किलो ₹599 से शुरू": "Starting ₹599 for ½ kg", "½ किलो ₹349 से शुरू": "Starting ₹349 for ½ kg","कार्ट में डालें": "Add to Cart", "कार्ट में है ✓": "In Cart ✓", "आपका कार्ट": "Your Cart", "नीचे दिए गए फ्लेवर पर 'कार्ट में डालें' दबाएँ। एक से ज़्यादा फ्लेवर डाल सकते हैं, फिर एक ही बटन से सब एक साथ ऑर्डर होंगे।": "Press 'Add to Cart' on the flavours you want. You can add more than one, then order them all with one button.", "भुगतान के तरीके": "Payment Options", "PhonePe UPI": "PhonePe UPI","हल्का • कुरकुरा • लाजवाब स्वाद": "Light • Crispy • Delicious", "पारंपरिक स्वाद • घर जैसा": "Traditional Taste • Homestyle", "शुद्ध घी से बना • समृद्ध स्वाद": "Made with Pure Ghee • Rich Taste","होम": "Home", "हमारी कहानी": "Our Story", "हमारी रेंज": "Our Range", "कीमत सूची": "Price List", "संपर्क": "Contact", "अभी ऑर्डर": "Order Now", "English": "English", "बिहार की मिट्टी का स्वाद, अब आपके घर तक!": "Taste of Bihar, now at your home!", "पारंपरिक बिहारी स्वाद और घर जैसी मिठास के साथ Babita's Thekua का आनंद लें।": "Enjoy Babita's Thekua with traditional Bihari taste and homely sweetness.", "WhatsApp पर ऑर्डर करें": "Order on WhatsApp", "हमारी रेंज देखें": "View Our Range", "बिहार की मिट्टी का स्वाद, अब आपके घर तक": "Taste of Bihar, now at your home", "250 ग्राम ₹129 से शुरू": "Starting ₹129 for 250 g", "250 ग्राम ₹299 से शुरू": "Starting ₹299 for 250 g", "कीमत देखें": "View Prices", "आटा और गुड़ वाला ठेकुआ": "Aata & Gud Thekua", "शुद्ध घी वाला प्रीमियम ठेकुआ": "Pure Ghee Premium Thekua", "डिलीवरी शुल्क और समय सेलर WhatsApp पर बताएगा": "Delivery charges & time will be shared by the seller on WhatsApp", "ठेकुआ सिर्फ एक मिठाई नहीं, बिहार की परंपरा और अपनों के साथ जुड़ी यादों का स्वाद है।": "Thekua is not just a sweet, it is the taste of Bihar's tradition and memories with loved ones.", "Babita's Thekua बिहार की इसी पारंपरिक मिठाई को उसी अपनेपन के साथ आप तक पहुँचाने की एक छोटी सी कोशिश है।": "Babita's Thekua is our small effort to bring this traditional Bihari sweet to you with the same warmth.", "हमें क्यों चुनें": "Why Choose Us", "बिहार के पारंपरिक स्वाद की पहचान।": "The identity of traditional Bihari taste.", "घर पर बने जैसा अपनापन।": "The warmth of homemade food.", "बिहार की विरासत का एक टुकड़ा।": "A piece of Bihar's heritage.", "हर पैक पूरे ध्यान और प्यार से तैयार।": "Every pack made with care and love.", "हमारी ठेकुआ रेंज": "Our Thekua Range", "सूजी-मैदा, आटा-गुड़ और शुद्ध घी वाला प्रीमियम ठेकुआ, तीनों एक ही जगह।": "Suji-Maida, Aata-Gud and Pure Ghee Premium Thekua, all in one place.", "हमारा ठेकुआ": "Our Thekua", "Our Thekua & Packaging Gallery | ठेकुआ और पैकिंग की झलक": "Our Thekua & Packaging Gallery", "आटा वाला ठेकुआ": "Aata Thekua", "कुरकुरी बनावट": "Crispy Texture", "सुंदर, बनावटदार दिखावट और कुरकुरा अहसास।": "A beautiful, textured look and a crispy feel.", "चाय या नाश्ते के साथ": "With Tea or as a Snack", "चाय के साथ या हल्के नाश्ते के रूप में।": "Enjoy with tea or as a light snack.", "पारंपरिक उपहार": "Traditional Gift", "त्योहार और खास मौकों पर अपनों को देने के लिए।": "For festivals and special occasions.", "ठेकुआ चुनें, पैक और मात्रा चुनें, फिर WhatsApp पर संदेश भेजें।": "Choose your thekua, pack size and quantity, then send the order on WhatsApp.", "ऑर्डर तभी पक्का माना जाएगा जब सेलर WhatsApp पर पुष्टि कर दे। डिलीवरी शुल्क और अंतिम रकम सेलर बताएगा।": "The order is confirmed only when the seller confirms on WhatsApp. The seller will share the delivery charge and final amount.", "प्रति पैक": "per pack", "पैक": "pack", "उप-योग:": "Subtotal:", "इस फ्लेवर को चुनें": "Select this flavour", "सिर्फ़ इसका ऑर्डर": "Order this only", "250 ग्राम": "250 g", "500 ग्राम": "500 g", "1 किलो": "1 kg", "फ्लेवर": "flavours", "चुने": "selected", "कुल": "Total", "कुल (उत्पाद):": "Total (products):", "आपका ऑर्डर": "Your Order", "चुने हुए सभी फ्लेवर WhatsApp पर ऑर्डर करें": "Order all selected flavours on WhatsApp", "नीचे दिए गए फ्लेवर पर tick करें। एक से ज़्यादा फ्लेवर चुन सकते हैं, फिर एक ही बटन से सब एक साथ ऑर्डर होंगे।": "Tick the flavours you want. You can choose more than one, then order them all with one button.", "भुगतान": "Payment", "WhatsApp पर ऑर्डर कन्फ़र्म होने के बाद, नीचे दिए QR कोड को स्कैन करके भुगतान करें।": "After confirming the order on WhatsApp, scan the QR code below to pay.", "भुगतान के लिए यहाँ स्कैन करें": "Scan here for payment", "भुगतान का स्क्रीनशॉट भेजें": "Send payment screenshot", "WhatsApp पर स्क्रीनशॉट भेजें": "Send screenshot on WhatsApp", "स्क्रीनशॉट सीधे दुकान के WhatsApp पर जाएगा। वेबसाइट पर कोई फ़ाइल सेव नहीं होती।": "The screenshot goes directly to the shop's WhatsApp. No file is saved on this website.", "कैसे ऑर्डर करें": "How to Order", "ठेकुआ चुनें और पैक साइज़ चुनें।": "Choose a thekua and a pack size.", "मात्रा चुनें और WhatsApp ऑर्डर बटन दबाएँ।": "Choose the quantity and tap the WhatsApp order button.", "सेलर से डिलीवरी उपलब्धता, भुगतान और अंतिम रकम की पुष्टि करें।": "Confirm delivery availability, payment and final amount with the seller.", "ऑर्डर, उपलब्धता या डिलीवरी के बारे में पूछने के लिए WhatsApp करें।": "WhatsApp us for orders, availability or delivery questions.", "WhatsApp पर संदेश भेजें": "Send a WhatsApp message", "Facebook पर जुड़ें": "Connect on Facebook", "ग्राहकों की राय": "Customer Reviews", "आपकी राय हमें बेहतर सेवा देने में मदद करती है।": "Your feedback helps us serve you better.", "WhatsApp पर राय भेजें": "Send review on WhatsApp", "आपकी राय WhatsApp से सीधे दुकान तक पहुँचेगी।": "Your review will reach the shop directly on WhatsApp.", "बिहार की परंपरा, हर निवाले में": "Bihar's tradition, in every bite", "सर्वाधिकार सुरक्षित।": "All rights reserved."};
 function tr(s){return LANG==='en'&&EN[s]?EN[s]:s;}
 function applyLang(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while((n=w.nextNode())){const pn=n.parentNode.nodeName; if(pn==='SCRIPT'||pn==='STYLE') continue;
@@ -404,6 +423,15 @@ ${p.photo?`<img class="cimg" src="${IMG[p.photo]}" alt="${p.name}">`:""}
 <a class="btn wa" id="o${i}" target="_blank" rel="noopener">सिर्फ़ इसका ऑर्डर</a>
 </article>`).join("");
 
+const D={loc:""};
+function addrBlock(){
+  const v=id=>(document.getElementById(id).value||"").trim();
+  const L=[]; if(v("dn"))L.push("Name: "+v("dn")); if(v("dp"))L.push("Mobile: "+v("dp"));
+  if(v("da"))L.push("Address: "+v("da")); if(v("dpin"))L.push("Pincode: "+v("dpin")); if(v("dl"))L.push("Landmark: "+v("dl"));
+  if(D.loc)L.push("Current Location: "+D.loc);
+  return L.length?"\n\nDelivery Details:\n"+L.join("\n"):"";
+}
+function refreshLinks(){CONFIG.products.forEach((_,i)=>update(i)); renderCart();}
 function update(i){
   const p=CONFIG.products[i], s=st[i], price=p.prices[s.p], sub=price*s.q;
   document.querySelectorAll(`[data-p="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.j===s.p)));
@@ -418,6 +446,8 @@ Pack Size: ${p.sizesEN[s.p]}
 Price per Pack: ${rs(price)}
 Quantity: ${s.q}
 Product Subtotal: ${rs(sub)}
+
+${addrBlock()}
 
 Please confirm delivery availability, delivery charges, final total and payment options.
 
@@ -448,13 +478,23 @@ Pack Size: ${r.p.sizesEN[r.s.p]}
 Price per Pack: ${rs(r.pr)}
 Quantity: ${r.s.q}
 Product Subtotal: ${rs(r.sub)}`).join("\n\n");
-  const msg=wa(`Namaste Babita's Thekua! I would like to place an order.\n\n${body}\n\nTotal (products): ${rs(total)}\n\nPlease confirm delivery availability, delivery charges, final total and payment options.\n\nThank you!`);
+  const msg=wa(`Namaste Babita's Thekua! I would like to place an order.\n\n${body}\n\nTotal (products): ${rs(total)}${addrBlock()}\n\nPlease confirm delivery availability, delivery charges, final total and payment options.\n\nThank you!`);
   document.getElementById("cartbtn").href=msg;
   document.getElementById("sbtn").href=msg;
   document.getElementById("scount").textContent=rows.length+' '+tr("फ्लेवर")+' '+tr("चुने")+' • '+tr("कुल")+' '+rs(total);
   bar.classList.add("show");
 }
 renderCart();
+["dn","dp","da","dpin","dl"].forEach(id=>document.getElementById(id).addEventListener("input",refreshLinks));
+document.getElementById("locbtn").onclick=()=>{
+  const st=document.getElementById("locst");
+  if(!navigator.geolocation){st.textContent="इस फ़ोन में लोकेशन उपलब्ध नहीं है। कृपया पता लिखें।";return;}
+  st.textContent="लोकेशन ली जा रही है...";
+  navigator.geolocation.getCurrentPosition(p=>{
+    D.loc="https://maps.google.com/?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);
+    st.textContent="✓ लोकेशन जुड़ गई। यह ऑर्डर के साथ भेजी जाएगी।"; refreshLinks();
+  },()=>{st.textContent="लोकेशन की अनुमति नहीं मिली। कृपया ऊपर पता लिखें।";},{enableHighAccuracy:true,timeout:12000});
+};
 
 const PAYMENTS=[{title:"",img:"qr"}];
 document.getElementById("payments").innerHTML=PAYMENTS.map(m=>`<div class="pm"><img src="${IMG[m.img]}" alt="भुगतान के लिए QR कोड"></div>`).join("");
