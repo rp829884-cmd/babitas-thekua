@@ -74,7 +74,7 @@ h2{color:var(--maroon);margin:4px 0 4px;font-size:22px}
     <p>ऑर्डर, उपलब्धता या डिलीवरी के बारे में पूछने के लिए WhatsApp करें।</p>
     <p class="phone"><a id="phone" href="#"></a></p>
     <div class="cbtns">
-      <a class="cbtn wa" id="lWa" target="_blank" rel="noopener">WhatsApp पर संदेश भेजें</a>
+      <a class="cbtn wa" id="lWa" target="_blank" rel="noopener">WhatsApp Order Now</a>
       <a class="cbtn ig" id="lIg" target="_blank" rel="noopener">Instagram: @BABITA_S_THEKUA</a>
       <a class="cbtn fb" id="lFb" target="_blank" rel="noopener">Facebook पर जुड़ें</a>
       <a class="cbtn rv" id="lRv" target="_blank" rel="noopener">Please give your valuable feedback</a>
@@ -91,7 +91,7 @@ h2{color:var(--maroon);margin:4px 0 4px;font-size:22px}
 </footer>
 <div class="bar" id="bar">
   <div><span id="barCount"></span><br><b id="barTotal"></b></div>
-  <button class="btn btn-wa" id="barOrder" type="button">सभी ऑर्डर WhatsApp पर</button>
+  <button class="btn btn-wa" id="barOrder" type="button">Order Now</button>
 </div>
 
 <script>
@@ -165,7 +165,7 @@ function render(){
         <div class="sub" id="sub${i}"></div>
         <div class="btns">
           <button type="button" class="btn btn-cart" data-i="${i}" data-cart="1"></button>
-          <button type="button" class="btn btn-wa" data-i="${i}" data-one="1">सिर्फ़ इसका ऑर्डर</button>
+          <button type="button" class="btn btn-wa" data-i="${i}" data-one="1">Order Now</button>
         </div>
       </div>
     </article>`).join("");
@@ -196,7 +196,7 @@ $("cards").addEventListener("click",e=>{
   const i=+b.dataset.i;
   const s=state[i];
   if(b.dataset.one!==undefined){
-    const msg=`नमस्ते! मुझे ${lineText(i)} चाहिए। डिलीवरी चार्ज बताएँ।`;
+    const msg=`नमस्ते! मुझे ${lineText(i)} चाहिए।\nडिलीवरी चार्ज WhatsApp पर बताया जाएगा।`;
     window.open(waUrl(msg),"_blank"); return;
   }
   if(b.dataset.j!==undefined) s.p=+b.dataset.j;
@@ -210,7 +210,7 @@ $("barOrder").addEventListener("click",()=>{
   if(!items.length) return;
   const lines=items.map(i=>"• "+lineText(i)).join("\n");
   const total=items.reduce((a,i)=>a+lineTotal(i),0);
-  const msg=`नमस्ते! मुझे ये ऑर्डर करना है:\n${lines}\n\nप्रोडक्ट्स का कुल: ${rs(total)}\nडिलीवरी चार्ज और अंतिम रकम WhatsApp पर बताएँ।`;
+  const msg=`नमस्ते! मुझे ये ऑर्डर करना है:\n${lines}\n\nप्रोडक्ट्स का कुल: ${rs(total)}\nडिलीवरी चार्ज WhatsApp पर बताया जाएगा।`;
   window.open(waUrl(msg),"_blank");
 });
 
