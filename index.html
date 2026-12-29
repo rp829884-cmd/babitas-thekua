@@ -180,14 +180,14 @@ function refresh(){
     $("q"+i).textContent=s.q;
     $("sub"+i).textContent=`कुल: ${rs(lineTotal(i))}`;
     const cb=document.querySelector(`[data-cart][data-i="${i}"]`);
-    cb.textContent=s.inCart?"कार्ट से हटाएँ ✓":"कार्ट में डालें";
+    cb.textContent=s.inCart?"Remove from cart ✓":"Add to cart";
     cb.classList.toggle("on",s.inCart);
   });
   const items=cartItems();
   const total=items.reduce((a,i)=>a+lineTotal(i),0);
   $("bar").classList.toggle("show",items.length>0);
-  $("barCount").textContent=`${items.length} प्रोडक्ट कार्ट में`;
-  $("barTotal").textContent=`कुल: ${rs(total)} (डिलीवरी अलग)`;
+  $("barCount").textContent=`${items.length} ${items.length>1?"products":"product"} in cart`;
+  $("barTotal").textContent=`Total: ${rs(total)} (delivery extra)`;
 }
 
 $("cards").addEventListener("click",e=>{
